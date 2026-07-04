@@ -1,0 +1,23 @@
+# DuitRapi AI Backend — Python Dependencies
+# Generated for deployment to Render
+
+# Web Framework
+fastapi==0.115.12
+uvicorn[standard]==0.34.3
+
+# Data Validation (FastAPI dependency)
+pydantic==2.11.7
+
+# Machine Learning
+scikit-learn==1.6.1
+joblib==1.5.1
+numpy==2.2.6
+
+# Data Processing
+pandas==2.2.3
+
+# HTTP utilities (used by starlette/fastapi)
+httpx==0.28.1
+
+# Standard library dependencies (explicit pinning for reproducibility)
+python-multipart==0.0.20

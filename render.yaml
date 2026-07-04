@@ -1,0 +1,26 @@
+# render.yaml — Render deployment configuration for DuitRapi AI Backend
+# Documentation: https://render.com/docs/render-yaml-spec
+
+services:
+  - type: web
+    name: duitrapi-backend
+    runtime: python
+    region: singapore   # Pilih region terdekat (Singapore untuk Indonesia)
+    plan: free          # Ganti ke "starter" jika butuh performa lebih baik
+
+    # Build
+    buildCommand: pip install -r requirements.txt
+
+    # Start
+    startCommand: uvicorn api_backend:app --host 0.0.0.0 --port $PORT
+
+    # Environment Variables
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+
+    # Health Check — Render akan otomatis restart jika endpoint ini tidak merespons
+    healthCheckPath: /health
+
+    # Auto-Deploy ketika ada push ke branch utama
+    autoDeploy: true
